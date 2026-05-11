@@ -55,9 +55,11 @@ const Header = () => {
                     <FiShoppingBag size={70} className='text-red-700/60' />
                     <h1 className="text-4xl">Your Cart is Empty</h1>
                     <p>Discover our beautiful collection of traditional attire</p>
-                    <button className="px-7 py-2 text-white rounded shadow bg-red-500">
-                      Start Shopping
-                    </button>
+                    <NavLink to="/shop">
+                      <button className="px-7 py-2 text-white rounded shadow bg-red-500">
+                        Start Shopping
+                      </button>
+                    </NavLink>
                   </div>
                 ) : (
                   <div>Cart</div>
