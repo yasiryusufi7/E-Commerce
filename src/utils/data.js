@@ -9,7 +9,7 @@ import accessories from "../images/accessories-category-B24ti-2S.jpg";
       name: "Traditional Dress",
       description: "A beautiful traditional dress from Country X.",
       price: 79.99,
-      imageUrl: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&h=1000&fit=crop",
+      imageUrl: womenBanner,
       category: "Women"
       
     },

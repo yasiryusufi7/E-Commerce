@@ -3,156 +3,144 @@ import { FaRegHeart } from "react-icons/fa";
 import { TfiMedallAlt } from "react-icons/tfi";
 import { IoMdContacts } from "react-icons/io";
 import { RiGlobalLine } from "react-icons/ri";
+import { IoArrowForward } from "react-icons/io5";
+import { Link } from "react-router-dom";
+
+const values = [
+  {
+    icon: <FaRegHeart />,
+    title: "Cultural Preservation",
+    text: "Honoring and preserving traditional craftsmanship for future generations",
+  },
+  {
+    icon: <TfiMedallAlt />,
+    title: "Quality Excellence",
+    text: "Premium materials and expert craftsmanship in every piece",
+  },
+  {
+    icon: <IoMdContacts />,
+    title: "Artisan Support",
+    text: "Empowering local artisans and preserving traditional techniques",
+  },
+  {
+    icon: <RiGlobalLine />,
+    title: "Global Reach",
+    text: "Sharing cultural heritage with the world through authentic fashion",
+  },
+];
+
+const commitments = [
+  {
+    title: "Authentic Materials",
+    text: "We use only premium fabrics including silk, cotton, and fine blends, ensuring both comfort and durability. Every material is carefully selected to match traditional standards.",
+  },
+  {
+    title: "Timeless Craftsmanship",
+    text: "Every design is handcrafted by skilled artisans using generations-old techniques passed down through families.",
+  },
+  {
+    title: "Sustainable Practices",
+    text: "We source responsibly and ensure fair working conditions to keep heritage alive in an ethical and sustainable way.",
+  },
+];
 
 const AboutUs = () => {
   return (
     <>
-      {/* HERO SECTION */}
-      <div className="bg-[#B02D4E] flex flex-col gap-4 text-center pt-15 px-6 md:px-10 lg:px-20 xl:px-40 py-16 md:py-20">
-        <h1 className="text-[#FBF3E9] text-4xl sm:text-5xl md:text-6xl font-serif font-bold">
+      {/* HERO */}
+      <section className="bg-wine-700 flex flex-col gap-3 text-center px-4 py-16 sm:py-20">
+        <h1 className="text-cream-100 text-4xl sm:text-5xl md:text-6xl font-serif font-bold">
           Our Story
         </h1>
-        <p className="text-[#FBF3E9] text-base sm:text-lg md:text-xl font-semibold font-sans">
+        <p className="text-cream-100 text-base sm:text-lg md:text-xl font-semibold max-w-2xl mx-auto">
           Preserving cultural heritage through authentic traditional fashion
         </p>
-      </div>
+      </section>
 
       {/* OUR MISSION */}
-      <div className="bg-stone-200 flex flex-col text-center items-center py-16 md:py-20 px-4 md:px-10">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl text-[#450817] mb-8 font-serif font-bold">
+      <section className="bg-cream-200/70 flex flex-col items-center py-16 md:py-20 px-4 sm:px-8">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl text-wine-900 mb-8 font-serif font-bold">
           Our Mission
         </h1>
-        <p className="w-full md:w-3/4 lg:w-1/2 text-base sm:text-lg md:text-xl mb-6 text-[#450817] font-serif">
+        <p className="w-full md:w-3/4 lg:w-1/2 text-base sm:text-lg md:text-xl mb-6 text-wine-900 font-serif leading-relaxed">
           At Heritage Threads, we believe that traditional attire is more than
           just clothing—it's a celebration of cultural identity, craftsmanship,
           and history. Our mission is to preserve and promote authentic national
           dresses by connecting skilled artisans with customers who appreciate
           the beauty of cultural heritage.
         </p>
-        <p className="w-full md:w-3/4 lg:w-1/2 text-base sm:text-lg md:text-xl mb-6 text-[#450817] font-serif">
+        <p className="w-full md:w-3/4 lg:w-1/2 text-base sm:text-lg md:text-xl text-wine-900 font-serif leading-relaxed">
           Every piece in our collection tells a story, crafted with meticulous
           attention to detail by master artisans who have inherited
           centuries-old techniques. We are committed to maintaining the
           authenticity of traditional designs while adapting them for modern
           elegance and comfort.
         </p>
-      </div>
+      </section>
 
       {/* OUR VALUES */}
-      <div className="pt-20 bg-[#E8E1D94C] px-4 sm:px-8 md:px-12 lg:px-20">
-        <h1 className="text-center text-3xl sm:text-4xl md:text-[36px] font-bold font-serif text-[#450817]">
+      <section className="pt-16 md:pt-20 pb-12 bg-[#E8E1D94C] px-4 sm:px-8 md:px-12 lg:px-20">
+        <h1 className="text-center text-3xl sm:text-4xl font-bold font-serif text-wine-900">
           Our Values
         </h1>
 
-        <div className="flex flex-wrap justify-center items-center gap-8 mt-10">
-          {/* VALUE 1 */}
-          <div className="flex flex-col gap-3 text-center items-center w-[260px] sm:w-[280px] md:w-[300px] lg:w-[320px] p-4">
-            <div className="bg-[#c22c51] text-white text-[40px] w-16 h-16 rounded-full flex items-center justify-center">
-              <FaRegHeart />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-10 max-w-6xl mx-auto">
+          {values.map((value) => (
+            <div
+              key={value.title}
+              className="flex flex-col gap-3 text-center items-center p-6 rounded-2xl bg-white border border-cream-300 shadow-sm hover:shadow-md transition-shadow duration-300"
+            >
+              <div className="bg-wine-600 text-white text-2xl w-16 h-16 rounded-full flex items-center justify-center">
+                {value.icon}
+              </div>
+              <h1 className="text-lg sm:text-xl font-serif text-wine-900 font-bold">
+                {value.title}
+              </h1>
+              <p className="text-sm sm:text-base text-plum-500">{value.text}</p>
             </div>
-            <h1 className="text-lg sm:text-xl font-serif text-[#450817] font-bold">
-              Cultural Preservation
-            </h1>
-            <p className="text-sm sm:text-base font-sans text-[#8A5C67]">
-              Honoring and preserving traditional craftsmanship for future
-              generations
-            </p>
-          </div>
-
-          {/* VALUE 2 */}
-          <div className="flex flex-col gap-3 text-center items-center w-[260px] sm:w-[280px] md:w-[300px] lg:w-[320px] p-4">
-            <div className="bg-[#c22c51] text-white text-[40px] w-16 h-16 rounded-full flex items-center justify-center">
-              <TfiMedallAlt />
-            </div>
-            <h1 className="text-lg sm:text-xl font-serif text-[#450817] font-bold">
-              Quality Excellence
-            </h1>
-            <p className="text-sm sm:text-base font-sans text-[#8A5C67]">
-              Premium materials and expert craftsmanship in every piece
-            </p>
-          </div>
-
-          {/* VALUE 3 */}
-          <div className="flex flex-col gap-3 text-center items-center w-[260px] sm:w-[280px] md:w-[300px] lg:w-[320px] p-4">
-            <div className="bg-[#c22c51] text-white text-[40px] w-16 h-16 rounded-full flex items-center justify-center">
-              <IoMdContacts />
-            </div>
-            <h1 className="text-lg sm:text-xl font-serif text-[#450817] font-bold">
-              Artisan Support
-            </h1>
-            <p className="text-sm sm:text-base font-sans text-[#8A5C67]">
-              Empowering local artisans and preserving traditional techniques
-            </p>
-          </div>
-
-          {/* VALUE 4 */}
-          <div className="flex flex-col gap-3 text-center items-center w-[260px] sm:w-[280px] md:w-[300px] lg:w-[320px] p-4">
-            <div className="bg-[#c22c51] text-white text-[40px] w-16 h-16 rounded-full flex items-center justify-center">
-              <RiGlobalLine />
-            </div>
-            <h1 className="text-lg sm:text-xl font-serif text-[#450817] font-bold">
-              Global Reach
-            </h1>
-            <p className="text-sm sm:text-base font-sans text-[#8A5C67]">
-              Sharing cultural heritage with the world through authentic fashion
-            </p>
-          </div>
+          ))}
         </div>
-      </div>
+      </section>
 
       {/* OUR COMMITMENT TO QUALITY */}
-      <div className="bg-neutral-200/60 py-20 px-4 md:px-10 lg:px-20">
-        <h1 className="text-center text-2xl sm:text-3xl md:text-[34px] font-serif font-bold text-[#450817] mb-12">
+      <section className="bg-neutral-200/60 py-16 md:py-20 px-4 sm:px-8">
+        <h1 className="text-center text-2xl sm:text-3xl font-serif font-bold text-wine-900 mb-12">
           Our Commitment to Quality
         </h1>
 
-        <div className="flex flex-col items-center gap-8">
-          {/* CARD 1 */}
-          <div className="bg-white w-full sm:w-[90%] md:w-[80%] lg:w-[875px] p-6 rounded-2xl shadow-sm">
-            <h1 className="pb-2 text-lg sm:text-xl md:text-[22px] text-[#450817] font-serif font-bold">
-              Authentic Materials
-            </h1>
-            <p className="text-sm sm:text-base md:text-lg text-[#8A5C67] font-sans">
-              We use only premium fabrics including silk, cotton, and fine
-              blends, ensuring both comfort and durability. Every material is
-              carefully selected to match traditional standards.
-            </p>
-          </div>
-
-          {/* CARD 2 */}
-          <div className="bg-white w-full sm:w-[90%] md:w-[80%] lg:w-[875px] p-6 rounded-2xl shadow-sm">
-            <h1 className="pb-2 text-lg sm:text-xl md:text-[22px] text-[#450817] font-serif font-bold">
-              Timeless Craftsmanship
-            </h1>
-            <p className="text-sm sm:text-base md:text-lg text-[#8A5C67] font-sans">
-              Every design is handcrafted by skilled artisans using
-              generations-old techniques passed down through families.
-            </p>
-          </div>
-
-          {/* CARD 3 */}
-          <div className="bg-white w-full sm:w-[90%] md:w-[80%] lg:w-[875px] p-6 rounded-2xl shadow-sm">
-            <h1 className="pb-2 text-lg sm:text-xl md:text-[22px] text-[#450817] font-serif font-bold">
-              Sustainable Practices
-            </h1>
-            <p className="text-sm sm:text-base md:text-lg text-[#8A5C67] font-sans">
-              We source responsibly and ensure fair working conditions to keep
-              heritage alive in an ethical and sustainable way.
-            </p>
-          </div>
+        <div className="flex flex-col items-center gap-6 max-w-3xl mx-auto">
+          {commitments.map((item) => (
+            <div
+              key={item.title}
+              className="bg-white w-full p-6 rounded-2xl shadow-sm border-l-4 border-wine-600"
+            >
+              <h1 className="pb-2 text-lg sm:text-xl text-wine-900 font-serif font-bold">
+                {item.title}
+              </h1>
+              <p className="text-sm sm:text-base text-plum-500 leading-relaxed">
+                {item.text}
+              </p>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
       {/* JOIN OUR JOURNEY */}
-      <div className="flex flex-col items-center gap-6 bg-[#B02D4E] py-20 px-4 md:px-10 lg:px-20">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#FBF3E9] font-bold text-center">
+      <section className="flex flex-col items-center gap-6 bg-wine-700 py-16 md:py-20 px-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-cream-100 font-bold text-center">
           Join Our Cultural Journey
         </h1>
-        <p className="text-base sm:text-lg md:text-xl text-center text-[#FBF3E9E6] w-full sm:w-[80%] md:w-[60%] lg:w-[50%]">
+        <p className="text-base sm:text-lg md:text-xl text-center text-cream-100/90 w-full sm:w-[80%] md:w-[60%]">
           Experience the beauty of traditional fashion and become part of our
           mission to preserve cultural heritage through authentic attire.
         </p>
-      </div>
+        <Link to="/shop">
+          <button className="mt-2 inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-500 text-wine-900 px-8 py-3.5 rounded-xl font-semibold transition-colors duration-300 cursor-pointer">
+            Explore the Collection
+            <IoArrowForward className="size-5" />
+          </button>
+        </Link>
+      </section>
     </>
   );
 };

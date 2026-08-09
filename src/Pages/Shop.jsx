@@ -10,47 +10,41 @@ import {
 } from "@/components/ui/select";
 import { products } from "@/utils/data";
 import Feature from "@/components/Feature";
+import { SlidersHorizontal, X } from "lucide-react";
+
+const categories = ["All products", "Women", "Men", "Accessories"];
 
 const Shop = () => {
-  const [categoryActive, setCategoryActive] =
-    React.useState("All products");
+  const [categoryActive, setCategoryActive] = React.useState("All products");
+  const [priceRange, setPriceRange] = React.useState([0, 100]);
+  const [sortBy, setSortBy] = React.useState("Featured");
+  const [showFilters, setShowFilters] = React.useState(false);
 
-  const [priceRange, setPriceRange] =
-    React.useState([0, 100]);
-
-  const [sortBy, setSortBy] =
-    React.useState("Featured");
-
-  // reset filters
   const handleReset = () => {
     setCategoryActive("All products");
     setPriceRange([0, 100]);
     setSortBy("Featured");
   };
 
-  // filter button styles
   const filterBtn = (active) =>
-    active
-      ? "border text-white px-4 py-2 font-semibold cursor-pointer rounded-md mt-3 bg-red-800 transition-all duration-300"
-      : "border px-4 py-2 font-semibold cursor-pointer rounded-md mt-3 hover:bg-red-800 hover:text-white transition-all duration-300";
+    `block w-full text-left px-4 py-2 font-medium cursor-pointer rounded-lg transition-all duration-300 ${
+      active
+        ? "bg-wine-700 text-white"
+        : "text-plum-700 hover:bg-wine-100 hover:text-wine-700"
+    }`;
 
-  // filtered products
   let filteredProducts = products.filter((product) => {
-    // category filter
     const categoryMatch =
       categoryActive === "All products"
         ? true
-        : product.category === categoryActive;
+        : product.category.toLowerCase() === categoryActive.toLowerCase();
 
-    // price filter
     const priceMatch =
-      product.price >= priceRange[0] &&
-      product.price <= priceRange[1];
+      product.price >= priceRange[0] && product.price <= priceRange[1];
 
     return categoryMatch && priceMatch;
   });
 
-  // sorting
   if (sortBy === "LW") {
     filteredProducts.sort((a, b) => a.price - b.price);
   }
@@ -60,155 +54,153 @@ const Shop = () => {
   }
 
   if (sortBy === "AZ") {
-    filteredProducts.sort((a, b) =>
-      a.title.localeCompare(b.title)
-    );
+    filteredProducts.sort((a, b) => a.title.localeCompare(b.title));
   }
 
+  const filterPanel = (
+    <div className="bg-white p-5 sm:p-6 rounded-2xl border border-cream-300 shadow-sm">
+      <div className="flex items-center justify-between mb-5">
+        <h1 className="font-serif text-xl font-bold text-wine-900">Filter</h1>
+        <button
+          onClick={() => setShowFilters(false)}
+          aria-label="Close filters"
+          className="lg:hidden p-1.5 rounded-full hover:bg-wine-100 cursor-pointer"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      {/* categories */}
+      <div className="space-y-1.5">
+        <span className="block font-semibold text-wine-900 mb-2">Category</span>
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setCategoryActive(cat)}
+            className={filterBtn(categoryActive === cat)}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* price range */}
+      <div className="mt-8 flex flex-col gap-4">
+        <span className="font-semibold text-wine-900">
+          Price Range: <span className="text-wine-600">${priceRange[0]}</span> -{" "}
+          <span className="text-wine-600">${priceRange[1]}</span>
+        </span>
+
+        <Slider
+          value={priceRange}
+          onValueChange={(value) => setPriceRange(value)}
+          min={0}
+          max={100}
+          step={1}
+        />
+      </div>
+
+      {/* reset button */}
+      <button
+        onClick={handleReset}
+        className="mt-8 w-full bg-wine-100 border border-wine-200 text-wine-700 px-4 py-2.5 rounded-lg hover:bg-wine-700 hover:text-white transition-all duration-300 cursor-pointer font-medium"
+      >
+        Reset Filters
+      </button>
+    </div>
+  );
+
   return (
-    <div>
+    <div className="bg-cream-50/60 min-h-screen">
       <HeroBanner
         title="Our Collection"
         description="Shop our collection of authentic national dresses and cultural attire that blend tradition with modern elegance."
       />
 
-      <div className="flex justify-center gap-6 min-h-[70vh]">
-        
-        {/* LEFT SIDE */}
-        <div className="w-[20%]">
-          <div className="bg-white sticky top-22 m-10 p-5 rounded-2xl border border-gray-100 shadow-sm">
-            
-            <h1 className="font-serif text-xl font-bold">
-              Filter
-            </h1>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+        <div className="flex gap-6 lg:gap-8">
+          {/* SIDEBAR — desktop */}
+          <aside className="hidden lg:block w-64 shrink-0">
+            <div className="sticky top-24">{filterPanel}</div>
+          </aside>
 
-            {/* categories */}
-            <div className="mt-5">
-              <span className="font-semibold">
-                Category
-              </span>
-
-              <div
-                onClick={() =>
-                  setCategoryActive("All products")
-                }
-                className={filterBtn(
-                  categoryActive === "All products"
-                )}
-              >
-                All products
+          {/* MAIN */}
+          <div className="flex-1 min-w-0">
+            {/* top bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {/* mobile filter button */}
+                <button
+                  onClick={() => setShowFilters(true)}
+                  className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-wine-700 text-white text-sm font-medium hover:bg-wine-600 transition-colors cursor-pointer"
+                >
+                  <SlidersHorizontal size={16} />
+                  Filters
+                </button>
+                <span className="text-sm sm:text-base text-plum-700">
+                  Showing{" "}
+                  <span className="font-semibold text-wine-900">
+                    {filteredProducts.length}
+                  </span>{" "}
+                  products
+                </span>
               </div>
 
-              <div
-                onClick={() =>
-                  setCategoryActive("women")
-                }
-                className={filterBtn(
-                  categoryActive === "women"
-                )}
-              >
-                Women's
-              </div>
-
-              <div
-                onClick={() =>
-                  setCategoryActive("men")
-                }
-                className={filterBtn(
-                  categoryActive === "men"
-                )}
-              >
-                Men's
-              </div>
-
-              <div
-                onClick={() =>
-                  setCategoryActive("accessories")
-                }
-                className={filterBtn(
-                  categoryActive === "accessories"
-                )}
-              >
-                Accessories
+              <div className="flex items-center gap-3">
+                <span className="font-semibold text-wine-900 text-sm">
+                  Sort By:
+                </span>
+                <Select onValueChange={(value) => setSortBy(value)}>
+                  <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectValue placeholder="Featured" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Featured">Featured</SelectItem>
+                    <SelectItem value="LW">Price: Low to High</SelectItem>
+                    <SelectItem value="HL">Price: High to Low</SelectItem>
+                    <SelectItem value="AZ">Name: A-Z</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
-            {/* price range */}
-            <div className="mt-10 p-2 flex flex-col gap-4">
-              <span className="font-semibold">
-                Price Range: $
-                {priceRange[0]} - ${priceRange[1]}
-              </span>
-
-              <Slider
-                value={priceRange}
-                onValueChange={(value) =>
-                  setPriceRange(value)
-                }
-                min={0}
-                max={100}
-                step={1}
-              />
+            {/* products */}
+            <div className="pt-8">
+              {filteredProducts.length > 0 ? (
+                <Feature products={filteredProducts} />
+              ) : (
+                <div className="py-24 text-center">
+                  <h2 className="font-serif text-2xl font-bold text-wine-900">
+                    No products found
+                  </h2>
+                  <p className="text-plum-500 mt-2">
+                    Try adjusting your filters.
+                  </p>
+                  <button
+                    onClick={handleReset}
+                    className="mt-6 px-6 py-2.5 rounded-lg bg-wine-700 text-white text-sm font-medium hover:bg-wine-600 transition-colors cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              )}
             </div>
-
-            {/* reset button */}
-            <button
-              onClick={handleReset}
-              className="mt-10 bg-red-100 border border-red-300 px-4 py-2 rounded-md w-full hover:bg-red-800 hover:text-white transition-all duration-300"
-            >
-              Reset Filters
-            </button>
-          </div>
-        </div>
-
-        {/* RIGHT SIDE */}
-        <div className="w-[68%] py-13">
-          
-          {/* top header */}
-          <div className="flex justify-between items-center">
-            
-            <span className="font-medium">
-              Showing {filteredProducts.length} products
-            </span>
-
-            <div className="flex items-center gap-3">
-              
-              <span className="font-semibold">
-                Sort By:
-              </span>
-
-              <Select
-                onValueChange={(value) =>
-                  setSortBy(value)
-                }
-              >
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Featured" />
-                </SelectTrigger>
-
-                <SelectContent>
-                  <SelectItem value="LW">
-                    Price: Low to High
-                  </SelectItem>
-
-                  <SelectItem value="HL">
-                    Price: High to Low
-                  </SelectItem>
-
-                  <SelectItem value="AZ">
-                    Name: A-Z
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* products */}
-          <div className="pt-10">
-            <Feature products={filteredProducts} />
           </div>
         </div>
       </div>
+
+      {/* MOBILE FILTER DRAWER */}
+      {showFilters && (
+        <div className="lg:hidden fixed inset-0 z-50">
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setShowFilters(false)}
+          />
+          <div className="absolute inset-y-0 left-0 w-80 max-w-[85vw] bg-white shadow-2xl overflow-y-auto p-5">
+            {filterPanel}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

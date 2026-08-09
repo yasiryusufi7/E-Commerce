@@ -44,8 +44,31 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-family-serif: "Playfair Display", serif;
- 
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-wine-50: #fdf6f3;
+  --color-wine-100: #fbeef0;
+  --color-wine-200: #f6d5db;
+  --color-wine-300: #e8a0ad;
+  --color-wine-400: #c64b68;
+  --color-wine-500: #b02d4e;
+  --color-wine-600: #97223f;
+  --color-wine-700: #8a223d;
+  --color-wine-800: #6b1530;
+  --color-wine-900: #450817;
+
+  --color-cream-50: #fdfaf6;
+  --color-cream-100: #fbf3e9;
+  --color-cream-200: #f3e9dd;
+  --color-cream-300: #e8e1d9;
+
+  --color-gold-400: #f1b527;
+  --color-gold-500: #edbc4a;
+  --color-gold-600: #d99a1b;
+
+  --color-plum-500: #8a5c67;
+  --color-plum-700: #6f4851;
+  --color-mint-500: #28bd98;
 }
 
 :root {
@@ -123,5 +146,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  img {
+    @apply select-none;
   }
 }
